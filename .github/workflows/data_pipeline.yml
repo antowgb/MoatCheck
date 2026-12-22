@@ -2,9 +2,10 @@ name: Market and Macro Data Pipeline
 
 on:
   workflow_dispatch:
-  schedule:
-    # Weekdays, after the US cash market close (UTC is fixed year-round).
-    - cron: "30 22 * * 1-5"
+  # PAUSED: Project on hold — uncomment schedule to resume automatic weekday runs.
+  # schedule:
+  #   # Weekdays, after the US cash market close (UTC is fixed year-round).
+  #   - cron: "30 22 * * 1-5"
 
 permissions:
   contents: read

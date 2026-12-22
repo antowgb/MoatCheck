@@ -1,17 +1,18 @@
 name: Daily Refresh
 on:
   workflow_dispatch:
-  schedule:
-    # 01:00 UTC = 02:00 Paris (winter, CET) / 03:00 Paris (summer, CEST).
-    # GitHub Actions cron is fixed UTC — it does not observe timezones or DST,
-    # so the Paris-local trigger time drifts by an hour across the year; this
-    # is expected, not a bug.
-    #
-    # Weekdays only (1-5): the universe is US + ADR equities, whose
-    # fundamentals and 8-K/6-K filings do not move while the markets are
-    # closed. Two skipped days per week cut this workflow's billed minutes by
-    # ~29% for no loss of freshness.
-    - cron: '0 1 * * 1-5'
+  # PAUSED: Project on hold — uncomment schedule to resume automatic weekday runs.
+  # schedule:
+  #   # 01:00 UTC = 02:00 Paris (winter, CET) / 03:00 Paris (summer, CEST).
+  #   # GitHub Actions cron is fixed UTC — it does not observe timezones or DST,
+  #   # so the Paris-local trigger time drifts by an hour across the year; this
+  #   # is expected, not a bug.
+  #   #
+  #   # Weekdays only (1-5): the universe is US + ADR equities, whose
+  #   # fundamentals and 8-K/6-K filings do not move while the markets are
+  #   # closed. Two skipped days per week cut this workflow's billed minutes by
+  #   # ~29% for no loss of freshness.
+  #   - cron: '0 1 * * 1-5'
 
 # The "Keep workflow alive" step below commits back to the repo (so GitHub
 # doesn't auto-disable the cron after 60 days of no commits) — the default

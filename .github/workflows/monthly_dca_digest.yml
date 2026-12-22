@@ -1,9 +1,11 @@
 name: Monthly DCA Advisor Digest
 
 on:
-  schedule:
-    # The first day of each month at 09:00 UTC.
-    - cron: "0 9 1 * *"
+  workflow_dispatch:
+  # PAUSED: Project on hold — uncomment schedule to resume automatic monthly digest emails.
+  # schedule:
+  #   # The first day of each month at 09:00 UTC.
+  #   - cron: "0 9 1 * *"
 
 permissions:
   contents: read

@@ -4,6 +4,8 @@ services:
     name: quant-tool
     runtime: python
     plan: free
+    # PAUSED: Project on hold — change to "commit" (or remove) to resume automatic deploys.
+    autoDeployTrigger: "off"
     healthCheckPath: /health
     buildCommand: |
       set -e
